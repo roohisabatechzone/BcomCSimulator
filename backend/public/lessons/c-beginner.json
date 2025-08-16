@@ -1,0 +1,276 @@
+{
+  "track": "C",
+  "level": "beginner",
+  "lessons": [
+    {
+      "id": "c-01-printf",
+      "title": "Your First C Program - Hello Business World!",
+      "goals": ["Write your first C program", "Understand basic program structure", "Use printf to display text"],
+      "concepts": ["main function", "printf function", "program structure", "comments"],
+      "explanation": "Every C program starts with a main function. We use printf to display text on screen. Think of printf as your program's way of talking to the user.",
+      "bcom_example": {
+        "story": "You're creating a simple invoice header for your small business. You need to display your company name and contact info.",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"ABC Trading Company\\n\");\n    printf(\"Contact: +91-98765-43210\\n\");\n    printf(\"Email: info@abctrading.com\\n\");\n    return 0;\n}",
+        "expected_output": "ABC Trading Company\nContact: +91-98765-43210\nEmail: info@abctrading.com"
+      },
+      "starter_code": "#include <stdio.h>\n\nint main() {\n    // TODO: Add your company name here\n    printf(\"Hello World!\\n\");\n    return 0;\n}",
+      "micro_exercise": "Replace 'Hello World!' with your own business name or message.",
+      "quiz": {
+        "type": "mcq",
+        "question": "What does printf do in a C program?",
+        "choices": ["Reads input from user", "Displays text on screen", "Calculates mathematical operations", "Creates files"],
+        "answer": "B",
+        "explain": "printf is used to display (print) text and data on the screen. It's how your program communicates with the user."
+      },
+      "hints": [
+        "printf is like writing a message on a whiteboard",
+        "Use \\n to start a new line",
+        "Don't forget the semicolon (;) at the end"
+      ],
+      "common_mistakes": [
+        {"pattern": "Missing semicolon after printf", "fix": "Always add ; after printf statements"},
+        {"pattern": "Forgetting #include <stdio.h>", "fix": "printf needs this header file to work"},
+        {"pattern": "Missing quotes around text", "fix": "Text must be inside double quotes \"like this\""}
+      ],
+      "mini_challenge": {
+        "brief": "Create a simple business card display with your name, title, and contact info using multiple printf statements.",
+        "acceptance_tests": [
+          {"stdin": "", "stdout_contains": "Name:"},
+          {"stdin": "", "stdout_contains": "Title:"},
+          {"stdin": "", "stdout_contains": "Contact:"}
+        ]
+      },
+      "testcases": [
+        {"stdin": "", "stdout_contains": "Hello"},
+        {"stdin": "", "stdout_equals": "Hello World!\n"}
+      ],
+      "badges": ["First Print", "I/O Rookie"],
+      "estimated_minutes": 8
+    },
+    {
+      "id": "c-02-variables",
+      "title": "Variables - Storing Business Data",
+      "goals": ["Declare and use variables", "Understand basic data types", "Store and display numbers"],
+      "concepts": ["variables", "data types", "int", "float", "assignment operator"],
+      "explanation": "Variables are like labeled boxes where you store data. In business, you store prices, quantities, and calculations. Variables help you work with changing data.",
+      "bcom_example": {
+        "story": "You're calculating the total cost of items in your inventory. You need to store the price per item and quantity, then calculate the total.",
+        "code": "#include <stdio.h>\n\nint main() {\n    int quantity = 5;\n    float price_per_item = 25.50;\n    float total_cost;\n    \n    total_cost = quantity * price_per_item;\n    printf(\"Quantity: %d\\n\", quantity);\n    printf(\"Price per item: Rs. %.2f\\n\", price_per_item);\n    printf(\"Total cost: Rs. %.2f\\n\", total_cost);\n    return 0;\n}",
+        "expected_output": "Quantity: 5\nPrice per item: Rs. 25.50\nTotal cost: Rs. 127.50"
+      },
+      "starter_code": "#include <stdio.h>\n\nint main() {\n    int quantity = 3;\n    float price = 10.50;\n    \n    // TODO: Calculate total cost\n    float total = 0;\n    \n    printf(\"Quantity: %d\\n\", quantity);\n    printf(\"Price: Rs. %.2f\\n\", price);\n    printf(\"Total: Rs. %.2f\\n\", total);\n    return 0;\n}",
+      "micro_exercise": "Calculate the total cost by multiplying quantity and price.",
+      "quiz": {
+        "type": "mcq",
+        "question": "Which data type would you use to store a product price?",
+        "choices": ["int", "float", "char", "double"],
+        "answer": "B",
+        "explain": "float is used for decimal numbers like prices. int is for whole numbers only."
+      },
+      "hints": [
+        "Use * for multiplication",
+        "Store the result in the total variable",
+        "Remember the format specifier %.2f for float"
+      ],
+      "common_mistakes": [
+        {"pattern": "Using = instead of == for comparison", "fix": "= is for assignment, == is for comparison"},
+        {"pattern": "Forgetting to declare variables", "fix": "Always declare variables before using them"},
+        {"pattern": "Wrong format specifiers", "fix": "Use %d for int, %.2f for float with 2 decimal places"}
+      ],
+      "mini_challenge": {
+        "brief": "Create a simple GST calculator that takes item price and calculates price with 18% GST.",
+        "acceptance_tests": [
+          {"stdin": "", "stdout_contains": "Original Price:"},
+          {"stdin": "", "stdout_contains": "GST Amount:"},
+          {"stdin": "", "stdout_contains": "Final Price:"}
+        ]
+      },
+      "testcases": [
+        {"stdin": "", "stdout_contains": "Total:"},
+        {"stdin": "", "stdout_equals": "Quantity: 3\nPrice: Rs. 10.50\nTotal: Rs. 31.50\n"}
+      ],
+      "badges": ["Variable Master", "Calculator"],
+      "estimated_minutes": 10
+    },
+    {
+      "id": "c-03-input",
+      "title": "Getting User Input - Interactive Business Forms",
+      "goals": ["Use scanf to get user input", "Handle different data types", "Create interactive programs"],
+      "concepts": ["scanf function", "input validation", "user interaction", "format specifiers"],
+      "explanation": "scanf reads data that users type. It's like filling out a form - you ask for information and the user provides it. This makes your programs interactive.",
+      "bcom_example": {
+        "story": "You're creating a simple customer registration form. You need to get the customer's name, age, and phone number.",
+        "code": "#include <stdio.h>\n\nint main() {\n    char name[50];\n    int age;\n    long phone;\n    \n    printf(\"Enter customer name: \");\n    scanf(\"%s\", name);\n    \n    printf(\"Enter age: \");\n    scanf(\"%d\", &age);\n    \n    printf(\"Enter phone number: \");\n    scanf(\"%ld\", &phone);\n    \n    printf(\"\\nCustomer Details:\\n\");\n    printf(\"Name: %s\\n\", name);\n    printf(\"Age: %d\\n\", age);\n    printf(\"Phone: %ld\\n\", phone);\n    return 0;\n}",
+        "expected_output": "Enter customer name: John\nEnter age: 25\nEnter phone number: 9876543210\n\nCustomer Details:\nName: John\nAge: 25\nPhone: 9876543210"
+      },
+      "starter_code": "#include <stdio.h>\n\nint main() {\n    char product_name[50];\n    int quantity;\n    \n    printf(\"Enter product name: \");\n    scanf(\"%s\", product_name);\n    \n    printf(\"Enter quantity: \");\n    scanf(\"%d\", &quantity);\n    \n    // TODO: Display the entered information\n    \n    return 0;\n}",
+      "micro_exercise": "Display the product name and quantity that the user entered.",
+      "quiz": {
+        "type": "mcq",
+        "question": "What symbol do you use before variable names in scanf?",
+        "choices": ["*", "&", "#", "$"],
+        "answer": "B",
+        "explain": "The & symbol (address operator) tells scanf where to store the input. It's like giving scanf the address of your variable."
+      },
+      "hints": [
+        "Use printf to display the information",
+        "Don't use & for strings (char arrays)",
+        "Use the same format specifiers as scanf"
+      ],
+      "common_mistakes": [
+        {"pattern": "Missing & before variables in scanf", "fix": "Use & before int, float, but not for strings"},
+        {"pattern": "Wrong format specifiers", "fix": "Use %s for strings, %d for int, %f for float"},
+        {"pattern": "Buffer overflow with strings", "fix": "Always specify maximum length for string input"}
+      ],
+      "mini_challenge": {
+        "brief": "Create a simple order form that asks for item name, price, and quantity, then calculates the total.",
+        "acceptance_tests": [
+          {"stdin": "Laptop\n50000\n2", "stdout_contains": "Total:"},
+          {"stdin": "Mouse\n500\n5", "stdout_contains": "Total:"}
+        ]
+      },
+      "testcases": [
+        {"stdin": "Book\n3", "stdout_contains": "Book"},
+        {"stdin": "Pen\n10", "stdout_contains": "10"}
+      ],
+      "badges": ["Input Handler", "Form Designer"],
+      "estimated_minutes": 9
+    },
+    {
+      "id": "c-04-operators",
+      "title": "Operators - Business Calculations",
+      "goals": ["Use arithmetic operators", "Understand operator precedence", "Perform business calculations"],
+      "concepts": ["arithmetic operators", "operator precedence", "parentheses", "mathematical operations"],
+      "explanation": "Operators perform calculations. In business, you use them for profit calculations, discounts, taxes, and financial analysis. Understanding precedence helps avoid calculation errors.",
+      "bcom_example": {
+        "story": "You're calculating the profit margin for a product. You need to find the difference between selling price and cost price, then calculate the percentage profit.",
+        "code": "#include <stdio.h>\n\nint main() {\n    float cost_price = 800;\n    float selling_price = 1200;\n    float profit, profit_percentage;\n    \n    profit = selling_price - cost_price;\n    profit_percentage = (profit / cost_price) * 100;\n    \n    printf(\"Cost Price: Rs. %.2f\\n\", cost_price);\n    printf(\"Selling Price: Rs. %.2f\\n\", selling_price);\n    printf(\"Profit: Rs. %.2f\\n\", profit);\n    printf(\"Profit Percentage: %.2f%%\\n\", profit_percentage);\n    return 0;\n}",
+        "expected_output": "Cost Price: Rs. 800.00\nSelling Price: Rs. 1200.00\nProfit: Rs. 400.00\nProfit Percentage: 50.00%"
+      },
+      "starter_code": "#include <stdio.h>\n\nint main() {\n    float cost_price = 500;\n    float selling_price = 750;\n    \n    // TODO: Calculate profit and profit percentage\n    float profit = 0;\n    float profit_percentage = 0;\n    \n    printf(\"Cost Price: Rs. %.2f\\n\", cost_price);\n    printf(\"Selling Price: Rs. %.2f\\n\", selling_price);\n    printf(\"Profit: Rs. %.2f\\n\", profit);\n    printf(\"Profit Percentage: %.2f%%\\n\", profit_percentage);\n    return 0;\n}",
+      "micro_exercise": "Calculate the profit (selling_price - cost_price) and profit percentage ((profit/cost_price) * 100).",
+      "quiz": {
+        "type": "mcq",
+        "question": "What is the result of 10 + 5 * 2?",
+        "choices": ["30", "20", "15", "25"],
+        "answer": "B",
+        "explain": "Multiplication (*) has higher precedence than addition (+), so 5 * 2 = 10, then 10 + 10 = 20."
+      },
+      "hints": [
+        "Profit = selling_price - cost_price",
+        "Profit percentage = (profit / cost_price) * 100",
+        "Use parentheses to control calculation order"
+      ],
+      "common_mistakes": [
+        {"pattern": "Ignoring operator precedence", "fix": "Use parentheses to make order clear"},
+        {"pattern": "Wrong order of operations", "fix": "Multiplication/division before addition/subtraction"},
+        {"pattern": "Integer division instead of float", "fix": "Use float variables for decimal results"}
+      ],
+      "mini_challenge": {
+        "brief": "Create a discount calculator that calculates final price after applying a percentage discount.",
+        "acceptance_tests": [
+          {"stdin": "", "stdout_contains": "Original Price:"},
+          {"stdin": "", "stdout_contains": "Discount Amount:"},
+          {"stdin": "", "stdout_contains": "Final Price:"}
+        ]
+      },
+      "testcases": [
+        {"stdin": "", "stdout_contains": "Profit:"},
+        {"stdin": "", "stdout_equals": "Cost Price: Rs. 500.00\nSelling Price: Rs. 750.00\nProfit: Rs. 250.00\nProfit Percentage: 50.00%\n"}
+      ],
+      "badges": ["Calculator Pro", "Business Math"],
+      "estimated_minutes": 12
+    },
+    {
+      "id": "c-05-conditions",
+      "title": "Conditions - Business Decision Making",
+      "goals": ["Use if-else statements", "Make decisions in programs", "Handle different scenarios"],
+      "concepts": ["if statement", "else statement", "comparison operators", "logical operators"],
+      "explanation": "Conditions help your program make decisions. In business, you use them to check if orders are valid, if customers qualify for discounts, or if inventory is sufficient.",
+      "bcom_example": {
+        "story": "You're creating a discount system for your store. Customers get 10% discount if they spend more than Rs. 1000, otherwise no discount.",
+        "code": "#include <stdio.h>\n\nint main() {\n    float purchase_amount = 1200;\n    float discount = 0;\n    float final_amount;\n    \n    if (purchase_amount > 1000) {\n        discount = purchase_amount * 0.10;\n        printf(\"Discount applied: 10%%\\n\");\n    } else {\n        printf(\"No discount applied\\n\");\n    }\n    \n    final_amount = purchase_amount - discount;\n    printf(\"Purchase Amount: Rs. %.2f\\n\", purchase_amount);\n    printf(\"Discount: Rs. %.2f\\n\", discount);\n    printf(\"Final Amount: Rs. %.2f\\n\", final_amount);\n    return 0;\n}",
+        "expected_output": "Discount applied: 10%\nPurchase Amount: Rs. 1200.00\nDiscount: Rs. 120.00\nFinal Amount: Rs. 1080.00"
+      },
+      "starter_code": "#include <stdio.h>\n\nint main() {\n    float purchase_amount = 800;\n    \n    // TODO: Check if customer qualifies for discount\n    // Apply 10% discount if purchase > Rs. 1000\n    \n    printf(\"Purchase Amount: Rs. %.2f\\n\", purchase_amount);\n    \n    return 0;\n}",
+      "micro_exercise": "Add a condition to check if purchase_amount is greater than 1000 and apply 10% discount if true.",
+      "quiz": {
+        "type": "mcq",
+        "question": "Which operator checks if two values are equal?",
+        "choices": ["=", "==", "!=", ">"],
+        "answer": "B",
+        "explain": "== checks for equality, = is for assignment. != checks for inequality."
+      },
+      "hints": [
+        "Use if (purchase_amount > 1000) to check the condition",
+        "Calculate discount as purchase_amount * 0.10",
+        "Use else to handle the case when no discount applies"
+      ],
+      "common_mistakes": [
+        {"pattern": "Using = instead of == for comparison", "fix": "= assigns values, == compares values"},
+        {"pattern": "Missing braces around if-else blocks", "fix": "Always use {} for multi-line blocks"},
+        {"pattern": "Wrong comparison operators", "fix": "Use > for greater than, < for less than"}
+      ],
+      "mini_challenge": {
+        "brief": "Create a grading system that assigns grades A, B, C, D based on percentage scores.",
+        "acceptance_tests": [
+          {"stdin": "", "stdout_contains": "Grade:"},
+          {"stdin": "", "stdout_contains": "A"},
+          {"stdin": "", "stdout_contains": "B"}
+        ]
+      },
+      "testcases": [
+        {"stdin": "", "stdout_contains": "Purchase Amount:"},
+        {"stdin": "", "stdout_equals": "Purchase Amount: Rs. 800.00\nNo discount applied\n"}
+      ],
+      "badges": ["Decision Maker", "Logic Master"],
+      "estimated_minutes": 11
+    },
+    {
+      "id": "c-06-loops",
+      "title": "Loops - Processing Multiple Items",
+      "goals": ["Use for loops", "Process multiple items", "Create repetitive tasks"],
+      "concepts": ["for loop", "loop counter", "iteration", "repetitive tasks"],
+      "explanation": "Loops repeat actions. In business, you use them to process multiple orders, calculate totals for many items, or generate reports for different customers.",
+      "bcom_example": {
+        "story": "You're calculating the total sales for the week. You need to add up sales from each day (Monday to Friday).",
+        "code": "#include <stdio.h>\n\nint main() {\n    float daily_sales[5] = {1200, 1500, 800, 2000, 1800};\n    float total_sales = 0;\n    int day;\n    \n    for (day = 0; day < 5; day++) {\n        printf(\"Day %d sales: Rs. %.2f\\n\", day + 1, daily_sales[day]);\n        total_sales = total_sales + daily_sales[day];\n    }\n    \n    printf(\"\\nTotal weekly sales: Rs. %.2f\\n\", total_sales);\n    return 0;\n}",
+        "expected_output": "Day 1 sales: Rs. 1200.00\nDay 2 sales: Rs. 1500.00\nDay 3 sales: Rs. 800.00\nDay 4 sales: Rs. 2000.00\nDay 5 sales: Rs. 1800.00\n\nTotal weekly sales: Rs. 7300.00"
+      },
+      "starter_code": "#include <stdio.h>\n\nint main() {\n    int i;\n    \n    // TODO: Print numbers from 1 to 5\n    \n    return 0;\n}",
+      "micro_exercise": "Use a for loop to print numbers from 1 to 5.",
+      "quiz": {
+        "type": "mcq",
+        "question": "How many times will this loop run: for(i=1; i<=5; i++)?",
+        "choices": ["4", "5", "6", "7"],
+        "answer": "B",
+        "explain": "The loop runs 5 times: i=1, i=2, i=3, i=4, i=5. When i becomes 6, the condition i<=5 becomes false and the loop stops."
+      },
+      "hints": [
+        "Use for (i = 1; i <= 5; i++) to create the loop",
+        "Use printf inside the loop to print each number",
+        "Don't forget to increment i (i++)"
+      ],
+      "common_mistakes": [
+        {"pattern": "Infinite loops", "fix": "Always ensure loop condition will become false"},
+        {"pattern": "Off-by-one errors", "fix": "Check if you want <= or < in your condition"},
+        {"pattern": "Missing loop variable initialization", "fix": "Always initialize your loop counter"}
+      ],
+      "mini_challenge": {
+        "brief": "Create a multiplication table generator that prints the table for any number from 1 to 10.",
+        "acceptance_tests": [
+          {"stdin": "", "stdout_contains": "Multiplication Table"},
+          {"stdin": "", "stdout_contains": "1 x"},
+          {"stdin": "", "stdout_contains": "10 x"}
+        ]
+      },
+      "testcases": [
+        {"stdin": "", "stdout_contains": "1"},
+        {"stdin": "", "stdout_contains": "5"},
+        {"stdin": "", "stdout_equals": "1\n2\n3\n4\n5\n"}
+      ],
+      "badges": ["Loop Master", "Data Processor"],
+      "estimated_minutes": 10
+    }
+  ]
+}

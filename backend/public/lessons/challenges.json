@@ -1,0 +1,78 @@
+{
+  "challenges": [
+    {
+      "id": "challenge-easy-1",
+      "title": "Customer Greeting System",
+      "story": "You're building a simple customer service system for your small business. You need to greet customers and collect their basic information for your records.",
+      "spec": [
+        "Ask for customer's name using printf and scanf",
+        "Ask for their phone number",
+        "Display a personalized greeting with their name",
+        "Show their contact info in a formatted way"
+      ],
+      "starter_code": "#include <stdio.h>\n\nint main() {\n    char name[50];\n    long phone;\n    \n    // TODO: Ask for customer name\n    \n    // TODO: Ask for phone number\n    \n    // TODO: Display personalized greeting\n    \n    // TODO: Show contact info\n    \n    return 0;\n}",
+      "acceptance_tests": [
+        {"stdin":"John\n9876543210", "stdout_contains":"Hello John"},
+        {"stdin":"Sarah\n8765432109", "stdout_contains":"Phone:"},
+        {"stdin":"Mike\n7654321098", "stdout_equals":"Enter customer name: Enter phone number: Hello Mike!\nContact Info:\nName: Mike\nPhone: 7654321098\n"}
+      ],
+      "hints": [
+        "Use printf to ask for input, scanf to read it",
+        "For strings, use %s format specifier",
+        "For phone numbers, use %ld (long integer)"
+      ],
+      "difficulty": "easy",
+      "topic": "printf, scanf"
+    },
+    {
+      "id": "challenge-medium-1",
+      "title": "Invoice Header Generator",
+      "story": "You need to create professional invoice headers for your business. The system should collect company details and generate a formatted header.",
+      "spec": [
+        "Get company name, address, and GST number",
+        "Get invoice number and date",
+        "Display a professional invoice header with borders",
+        "Format the output with proper spacing and alignment"
+      ],
+      "starter_code": "#include <stdio.h>\n\nint main() {\n    char company_name[100];\n    char address[200];\n    char gst_number[20];\n    int invoice_number;\n    char date[20];\n    \n    // TODO: Collect company information\n    \n    // TODO: Collect invoice details\n    \n    // TODO: Display formatted invoice header\n    \n    return 0;\n}",
+      "acceptance_tests": [
+        {"stdin":"ABC Trading\n123 Business St, Mumbai\n27AABCA1234A1Z5\n1001\n15-12-2024", "stdout_contains":"INVOICE"},
+        {"stdin":"XYZ Corp\n456 Commerce Ave, Delhi\n29BXYZB5678B2Z6\n1002\n16-12-2024", "stdout_contains":"GST:"},
+        {"stdin":"DEF Ltd\n789 Trade Rd, Bangalore\n30CDEFC9012C3Z7\n1003\n17-12-2024", "stdout_contains":"Date:"}
+      ],
+      "hints": [
+        "Use multiple printf statements for formatting",
+        "Create borders using characters like =, -, or |",
+        "Use \\n for line breaks and proper spacing"
+      ],
+      "difficulty": "medium",
+      "topic": "printf, scanf, formatting"
+    },
+    {
+      "id": "challenge-hard-1",
+      "title": "Multi-Format Data Entry System",
+      "story": "You're creating an advanced customer database system that handles different types of data - text, numbers, and formatted information like dates and amounts.",
+      "spec": [
+        "Collect customer ID (integer), name (string), and balance (float)",
+        "Get registration date in DD/MM/YYYY format",
+        "Calculate and display customer status (Active if balance > 0, Inactive if 0)",
+        "Show all information in a detailed customer profile format",
+        "Handle input validation (positive numbers only)"
+      ],
+      "starter_code": "#include <stdio.h>\n\nint main() {\n    int customer_id;\n    char name[100];\n    float balance;\n    char date[20];\n    \n    // TODO: Collect customer ID (positive number only)\n    \n    // TODO: Collect customer name\n    \n    // TODO: Collect balance amount\n    \n    // TODO: Collect registration date\n    \n    // TODO: Display customer profile with status\n    \n    return 0;\n}",
+      "acceptance_tests": [
+        {"stdin":"1001\nJohn Smith\n2500.50\n15/12/2024", "stdout_contains":"Status: Active"},
+        {"stdin":"1002\nJane Doe\n0.00\n16/12/2024", "stdout_contains":"Status: Inactive"},
+        {"stdin":"1003\nBob Wilson\n-500.00\n17/12/2024", "stdout_contains":"Invalid balance"},
+        {"stdin":"-1\nInvalid ID\n100.00\n18/12/2024", "stdout_contains":"Invalid ID"}
+      ],
+      "hints": [
+        "Use if-else to validate input values",
+        "Compare balance with 0 to determine status",
+        "Use %.2f format for currency display"
+      ],
+      "difficulty": "hard",
+      "topic": "printf, scanf, validation, conditions"
+    }
+  ]
+}
