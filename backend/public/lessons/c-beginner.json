@@ -54,12 +54,12 @@
       "concepts": ["variables", "data types", "int", "float", "assignment operator"],
       "explanation": "Variables are like labeled boxes where you store data. In business, you store prices, quantities, and calculations. Variables help you work with changing data.",
       "bcom_example": {
-        "story": "You're calculating the total cost of items in your inventory. You need to store the price per item and quantity, then calculate the total.",
-        "code": "#include <stdio.h>\n\nint main() {\n    int quantity = 5;\n    float price_per_item = 25.50;\n    float total_cost;\n    \n    total_cost = quantity * price_per_item;\n    printf(\"Quantity: %d\\n\", quantity);\n    printf(\"Price per item: Rs. %.2f\\n\", price_per_item);\n    printf(\"Total cost: Rs. %.2f\\n\", total_cost);\n    return 0;\n}",
-        "expected_output": "Quantity: 5\nPrice per item: Rs. 25.50\nTotal cost: Rs. 127.50"
+        "story": "You're managing a restaurant's daily sales report. You need to track the number of customers served, average bill amount, and calculate total revenue for the day.",
+        "code": "#include <stdio.h>\n\nint main() {\n    int customers_served = 45;\n    float average_bill = 850.75;\n    float total_revenue;\n    float service_tax_rate = 0.05; // 5% service tax\n    float tax_amount;\n    \n    total_revenue = customers_served * average_bill;\n    tax_amount = total_revenue * service_tax_rate;\n    \n    printf(\"=== Daily Sales Report ===\\n\");\n    printf(\"Customers served: %d\\n\", customers_served);\n    printf(\"Average bill: Rs. %.2f\\n\", average_bill);\n    printf(\"Total revenue: Rs. %.2f\\n\", total_revenue);\n    printf(\"Service tax (5%%): Rs. %.2f\\n\", tax_amount);\n    printf(\"Net revenue: Rs. %.2f\\n\", total_revenue - tax_amount);\n    return 0;\n}",
+        "expected_output": "=== Daily Sales Report ===\nCustomers served: 45\nAverage bill: Rs. 850.75\nTotal revenue: Rs. 38283.75\nService tax (5%): Rs. 1914.19\nNet revenue: Rs. 36369.56"
       },
-      "starter_code": "#include <stdio.h>\n\nint main() {\n    int quantity = 3;\n    float price = 10.50;\n    \n    // TODO: Calculate total cost\n    float total = 0;\n    \n    printf(\"Quantity: %d\\n\", quantity);\n    printf(\"Price: Rs. %.2f\\n\", price);\n    printf(\"Total: Rs. %.2f\\n\", total);\n    return 0;\n}",
-      "micro_exercise": "Calculate the total cost by multiplying quantity and price.",
+      "starter_code": "#include <stdio.h>\n\nint main() {\n    int customers_served = 45;\n    float average_bill = 850.75;\n    float total_revenue;\n    float service_tax_rate = 0.05; // 5% service tax\n    float tax_amount;\n    \n    // TODO: Calculate total revenue and tax amount\n    \n    printf(\"=== Daily Sales Report ===\\n\");\n    printf(\"Customers served: %d\\n\", customers_served);\n    printf(\"Average bill: Rs. %.2f\\n\", average_bill);\n    printf(\"Total revenue: Rs. %.2f\\n\", total_revenue);\n    printf(\"Service tax (5%%): Rs. %.2f\\n\", tax_amount);\n    printf(\"Net revenue: Rs. %.2f\\n\", total_revenue - tax_amount);\n    return 0;\n}",
+      "micro_exercise": "Calculate the total revenue (customers_served * average_bill) and tax amount (total_revenue * service_tax_rate). Try modifying the number of customers and average bill to see how the revenue changes.",
       "quiz": {
         "type": "mcq",
         "question": "Which data type would you use to store a product price?",
@@ -68,9 +68,9 @@
         "explain": "float is used for decimal numbers like prices. int is for whole numbers only."
       },
       "hints": [
-        "Use * for multiplication",
-        "Store the result in the total variable",
-        "Remember the format specifier %.2f for float"
+        "Use * for multiplication: total_revenue = customers_served * average_bill",
+        "Calculate tax: tax_amount = total_revenue * service_tax_rate",
+        "Remember the format specifier %.2f for float values"
       ],
       "common_mistakes": [
         {"pattern": "Using = instead of == for comparison", "fix": "= is for assignment, == is for comparison"},
@@ -86,8 +86,9 @@
         ]
       },
       "testcases": [
-        {"stdin": "", "stdout_contains": "Total:"},
-        {"stdin": "", "stdout_equals": "Quantity: 3\nPrice: Rs. 10.50\nTotal: Rs. 31.50\n"}
+        {"stdin": "", "stdout_contains": "Total revenue:"},
+        {"stdin": "", "stdout_contains": "Service tax"},
+        {"stdin": "", "stdout_contains": "Net revenue:"}
       ],
       "badges": ["Variable Master", "Calculator"],
       "estimated_minutes": 10
@@ -103,8 +104,47 @@
         "code": "#include <stdio.h>\n\nint main() {\n    char name[50];\n    int age;\n    long phone;\n    \n    printf(\"Enter customer name: \");\n    scanf(\"%s\", name);\n    \n    printf(\"Enter age: \");\n    scanf(\"%d\", &age);\n    \n    printf(\"Enter phone number: \");\n    scanf(\"%ld\", &phone);\n    \n    printf(\"\\nCustomer Details:\\n\");\n    printf(\"Name: %s\\n\", name);\n    printf(\"Age: %d\\n\", age);\n    printf(\"Phone: %ld\\n\", phone);\n    return 0;\n}",
         "expected_output": "Enter customer name: John\nEnter age: 25\nEnter phone number: 9876543210\n\nCustomer Details:\nName: John\nAge: 25\nPhone: 9876543210"
       },
-      "starter_code": "#include <stdio.h>\n\nint main() {\n    char product_name[50];\n    int quantity;\n    \n    printf(\"Enter product name: \");\n    scanf(\"%s\", product_name);\n    \n    printf(\"Enter quantity: \");\n    scanf(\"%d\", &quantity);\n    \n    // TODO: Display the entered information\n    \n    return 0;\n}",
-      "micro_exercise": "Display the product name and quantity that the user entered.",
+      "starter_code": "#include <stdio.h>\n\nint main() {\n    char product_name[50];\n    int quantity;\n    \n    printf(\"Enter product name: \");\n    scanf(\"%s\", product_name);\n    \n    printf(\"Enter quantity: \");\n    scanf(\"%d\", &quantity);\n    \n    // TODO: Display the entered information\n    // Add printf statements to show the product name and quantity\n    \n    return 0;\n}",
+      "micro_exercise": "Add printf statements to display the entered product name and quantity. Use the same format specifiers as scanf (%s for string, %d for integer).",
+      "compilation_error_guide": {
+        "title": "Common Compilation Errors & How to Fix Them",
+        "errors": [
+          {
+            "error": "error: 'name' undeclared (first use in this function)",
+            "cause": "Using wrong variable name in printf statement",
+            "wrong_code": "printf(\"Product: %s\\n\", name);",
+            "correct_code": "printf(\"Product: %s\\n\", product_name);",
+            "explanation": "The variable was declared as 'product_name' but you're trying to use 'name'. Variable names must match exactly."
+          },
+          {
+            "error": "error: expected ';' before '}' token",
+            "cause": "Missing semicolon after printf statement",
+            "wrong_code": "printf(\"Product: %s\\n\", product_name)",
+            "correct_code": "printf(\"Product: %s\\n\", product_name);",
+            "explanation": "Every C statement must end with a semicolon (;)."
+          },
+          {
+            "error": "error: too many arguments to function 'printf'",
+            "cause": "Wrong number of format specifiers or arguments",
+            "wrong_code": "printf(\"Product: %s %d\\n\", product_name);",
+            "correct_code": "printf(\"Product: %s\\n\", product_name);",
+            "explanation": "Number of % symbols must match the number of variables after the comma."
+          },
+          {
+            "error": "warning: format '%s' expects argument of type 'char *'",
+            "cause": "Wrong format specifier for data type",
+            "wrong_code": "printf(\"Quantity: %s\\n\", quantity);",
+            "correct_code": "printf(\"Quantity: %d\\n\", quantity);",
+            "explanation": "Use %s for strings, %d for integers, %f for floats."
+          }
+        ],
+        "learning_tips": [
+          "Always check variable names match exactly (case-sensitive)",
+          "Count your format specifiers (%s, %d) and variables",
+          "Remember: scanf uses & for numbers, printf doesn't",
+          "Test your code step by step - add one printf at a time"
+        ]
+      },
       "quiz": {
         "type": "mcq",
         "question": "What symbol do you use before variable names in scanf?",
@@ -115,12 +155,20 @@
       "hints": [
         "Use printf to display the information",
         "Don't use & for strings (char arrays)",
-        "Use the same format specifiers as scanf"
+        "Use the same format specifiers as scanf",
+        "Use the variable name 'product_name' (not 'name')",
+        "Add printf statements after the TODO comment",
+        "Check for semicolons (;) at the end of each statement",
+        "Make sure format specifiers match your variables: %s for product_name, %d for quantity",
+        "Start with one printf statement, test it, then add the second"
       ],
       "common_mistakes": [
         {"pattern": "Missing & before variables in scanf", "fix": "Use & before int, float, but not for strings"},
         {"pattern": "Wrong format specifiers", "fix": "Use %s for strings, %d for int, %f for float"},
-        {"pattern": "Buffer overflow with strings", "fix": "Always specify maximum length for string input"}
+        {"pattern": "Buffer overflow with strings", "fix": "Always specify maximum length for string input"},
+        {"pattern": "Using wrong variable names in printf", "fix": "Use exact same variable names as declared (product_name, not name)"},
+        {"pattern": "Missing printf statements after scanf", "fix": "Always add printf statements to display the input you received"},
+        {"pattern": "Wrong format specifiers in printf", "fix": "Use %s for strings, %d for integers - same as scanf"}
       ],
       "mini_challenge": {
         "brief": "Create a simple order form that asks for item name, price, and quantity, then calculates the total.",
@@ -130,8 +178,11 @@
         ]
       },
       "testcases": [
-        {"stdin": "Book\n3", "stdout_contains": "Book"},
-        {"stdin": "Pen\n10", "stdout_contains": "10"}
+        {"stdin": "Book\n3", "stdout_contains": "Product Details:"},
+        {"stdin": "Book\n3", "stdout_contains": "Product: Book"},
+        {"stdin": "Book\n3", "stdout_contains": "Quantity: 3"},
+        {"stdin": "Pen\n10", "stdout_contains": "Product: Pen"},
+        {"stdin": "Pen\n10", "stdout_contains": "Quantity: 10"}
       ],
       "badges": ["Input Handler", "Form Designer"],
       "estimated_minutes": 9

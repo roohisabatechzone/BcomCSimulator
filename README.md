@@ -1,263 +1,210 @@
-# 🚀 Universal C/C++ Simulator
+# Universal C/C++ Simulator
 
-A powerful, secure, and feature-rich online C/C++ compiler and simulator with sandboxed execution, syntax highlighting, and advanced development features.
+A modern, interactive web-based C/C++ programming simulator designed for B.Com students and programming beginners.
 
-## ✨ Features
+## 🌟 Features
 
-### 🔒 Security & Safety
-- **Sandboxed Execution**: Each program runs in an isolated environment
-- **Timeout Protection**: 5-second execution limit to prevent infinite loops
-- **Memory Limits**: 100MB memory limit per execution
-- **Output Truncation**: 64KB output limit to prevent memory issues
-- **Automatic Cleanup**: Temporary files are cleaned up after each run
-
-### 📝 Development Features
-- **Monaco Editor**: VS Code-like editor with syntax highlighting
-- **Dark/Light Theme**: Toggle between themes with persistent preference
-- **Code Templates**: Pre-built examples for common programming tasks
-- **Compiler Flags**: Configurable optimization and warning flags
-- **Multi-file Support**: Upload additional .c, .cpp, .h, .hpp files
-- **Real-time Execution**: Live output streaming and monitoring
-
-### 🎨 User Experience
-- **Split View**: Code editor on left, output on right
-- **Persistent Storage**: Code and settings saved in browser localStorage
-- **Keyboard Shortcuts**: 
-  - `Ctrl+Enter` / `Cmd+Enter`: Run code
-  - `Ctrl+S` / `Cmd+S`: Download code
-  - `Ctrl+Shift+F` / `Cmd+Shift+F`: Format code
-- **Auto-save**: Code automatically saved every 30 seconds
-- **Responsive Design**: Works on desktop and mobile devices
+- **Interactive Code Editor** with Monaco Editor
+- **Real-time C/C++ Compilation** using GCC
+- **Business-focused Lessons** for B.Com students
+- **Practice Challenges** with difficulty levels
+- **Dark/Light Theme** toggle
+- **Responsive Design** for all devices
+- **Zoom Controls** for accessibility
+- **Progress Tracking** and achievements
+- **Interactive Input System** with validation
 
 ## 🚀 Quick Start
 
-### Prerequisites
-- Node.js (v14 or higher)
-- GCC/G++ compiler installed on your system
-- Windows, macOS, or Linux
+### Local Development
 
-### Installation
-
-1. **Clone or download the project**
-   ```bash
-   git clone <repository-url>
-   cd c-simulator
-   ```
-
-2. **Install dependencies**
+1. **Install Dependencies:**
    ```bash
    cd backend
    npm install
    ```
 
-3. **Start the server**
+2. **Start the Server:**
    ```bash
-   # From the root directory
-   npm start
-   
-   # Or from the backend directory
-   cd backend
    npm start
    ```
 
-4. **Open in browser**
+3. **Access the Application:**
+   - Main Simulator: http://localhost:5001
+   - Arctic Website: http://localhost:5001/arctic-website.html
+
+## 🌐 Public Hosting Options
+
+### Option 1: Vercel (Recommended - Free)
+
+1. **Install Vercel CLI:**
+   ```bash
+   npm install -g vercel
    ```
-   http://localhost:5001 (or the port shown in console)
+
+2. **Deploy:**
+   ```bash
+   vercel
    ```
 
-## 📚 Usage Guide
+3. **Follow the prompts** and your site will be live at `https://your-project.vercel.app`
 
-### Basic Usage
+### Option 2: Netlify
 
-1. **Select Language**: Choose between C or C++
-2. **Write Code**: Use the Monaco editor with syntax highlighting
-3. **Add Input**: Optionally provide stdin input for your program
-4. **Run**: Click "Run Code" or press `Ctrl+Enter`
-5. **View Output**: See compilation and execution results
+1. **Create a `netlify.toml` file:**
+   ```toml
+   [build]
+     publish = "backend/public"
+     command = "npm install"
 
-### Advanced Features
+   [[redirects]]
+     from = "/api/*"
+     to = "/.netlify/functions/server"
+     status = 200
+   ```
 
-#### Code Templates
-- Select from pre-built templates like "Hello World", "File I/O", "Bubble Sort"
-- Templates automatically adapt to your selected language (C/C++)
+2. **Deploy via Netlify Dashboard** or CLI
 
-#### Compiler Flags
-- **Optimization**: `-O0`, `-O1`, `-O2`, `-O3`
-- **Warnings**: `-Wall`, `-Wextra`
-- **Standards**: `-std=c99`, `-std=c11`, `-std=c++11`, `-std=c++17`, `-std=c++20`
+### Option 3: Railway
 
-#### Execution Modes
-- **Compile & Run**: Compile and execute the program
-- **Compile Only**: Check syntax without running
+1. **Connect your GitHub repository**
+2. **Railway will auto-detect** the Node.js app
+3. **Deploy automatically** on every push
 
-#### Multi-file Projects
-- Upload additional source files (.c, .cpp) and headers (.h, .hpp)
-- All files are compiled together
+### Option 4: Heroku
 
-### Example Programs
+1. **Create a `Procfile`:**
+   ```
+   web: node backend/server.js
+   ```
 
-#### Hello World (C)
-```c
-#include <stdio.h>
+2. **Deploy:**
+   ```bash
+   heroku create your-app-name
+   git push heroku main
+   ```
 
-int main() {
-    printf("Hello, World!\n");
-    return 0;
-}
+### Option 5: DigitalOcean App Platform
+
+1. **Connect your repository**
+2. **Select Node.js** as the environment
+3. **Set build command:** `npm install`
+4. **Set run command:** `npm start`
+
+## 📁 Project Structure
+
+```
+c-simulator/
+├── backend/
+│   ├── server.js          # Express server
+│   ├── main.c             # C compiler integration
+│   └── public/            # Static files
+│       ├── index.html     # Main simulator
+│       ├── arctic-website.html  # Arctic theme website
+│       ├── style.css      # Main styles
+│       ├── arctic-style.css     # Arctic theme styles
+│       ├── script.js      # Main JavaScript
+│       ├── arctic-script.js     # Arctic theme JavaScript
+│       └── lessons/       # Lesson content
+├── package.json
+├── vercel.json           # Vercel configuration
+└── README.md
 ```
 
-#### File I/O (C++)
-```cpp
-#include <iostream>
-#include <fstream>
+## 🛠️ Technology Stack
 
-int main() {
-    std::ofstream file("test.txt");
-    if (file.is_open()) {
-        file << "Hello from C++!" << std::endl;
-        file.close();
-        std::cout << "File written successfully" << std::endl;
-    }
-    return 0;
-}
-```
-
-#### Interactive Program (C)
-```c
-#include <stdio.h>
-
-int main() {
-    int number;
-    printf("Enter a number: ");
-    scanf("%d", &number);
-    printf("You entered: %d\n", number);
-    return 0;
-}
-```
+- **Backend:** Node.js, Express.js
+- **Frontend:** HTML5, CSS3, JavaScript (ES6+)
+- **Code Editor:** Monaco Editor
+- **Compiler:** GCC (GNU Compiler Collection)
+- **Styling:** CSS Grid, Flexbox, CSS Variables
+- **Animations:** CSS Transitions, JavaScript Animations
 
 ## 🔧 Configuration
 
-### Server Configuration
-The server configuration can be modified in `backend/server.js`:
+### Environment Variables
 
-```javascript
-const CONFIG = {
-  TIMEOUT: 5000, // Execution timeout in milliseconds
-  MAX_OUTPUT_SIZE: 64 * 1024, // Maximum output size in bytes
-  MAX_MEMORY: 100 * 1024 * 1024, // Maximum memory usage in bytes
-  ALLOWED_EXTENSIONS: ['.c', '.cpp', '.h', '.hpp'], // Allowed file extensions
-  COMPILER_FLAGS: {
-    c: ['-Wall', '-Wextra', '-std=c99'],
-    cpp: ['-Wall', '-Wextra', '-std=c++17']
-  }
-};
+Create a `.env` file in the backend directory:
+
+```env
+PORT=5001
+NODE_ENV=production
 ```
 
-### Adding New Templates
-Add new templates in the `/templates` route in `backend/server.js`:
+### CORS Settings
+
+The server is configured to accept requests from any origin. For production, you may want to restrict this:
 
 ```javascript
-'template-name': {
-  name: 'Template Display Name',
-  c: `// C code here`,
-  cpp: `// C++ code here`
-}
+app.use(cors({
+  origin: ['https://yourdomain.com', 'https://www.yourdomain.com']
+}));
 ```
 
-## 🛡️ Security Features
+## 📱 Mobile Support
 
-### Execution Safety
-- **Process Isolation**: Each execution runs in a separate process
-- **File System Sandbox**: Programs can only access temporary directories
-- **Network Isolation**: No network access allowed
-- **Resource Limits**: CPU and memory usage are limited
+- **Responsive Design** for all screen sizes
+- **Touch-friendly** interface
+- **Mobile-optimized** navigation
+- **Progressive Web App** ready
 
-### Input Validation
-- **File Type Restrictions**: Only allowed file extensions
-- **Size Limits**: Maximum file and output sizes enforced
-- **Content Validation**: Malicious code patterns are detected
+## 🔒 Security Features
 
-## 🐛 Troubleshooting
+- **Input Validation** for all user inputs
+- **Code Execution Timeout** (5 seconds)
+- **Sandboxed Execution** environment
+- **CORS Protection** for cross-origin requests
 
-### Common Issues
+## 🎨 Themes
 
-1. **"Compiler not found"**
-   - Ensure GCC/G++ is installed and in your PATH
-   - On Windows, install MinGW or use WSL
+### Default Theme
+- Modern dark/light theme toggle
+- Professional color scheme
+- High contrast for readability
 
-2. **"Port already in use"**
-   - The server automatically finds an available port
-   - Check the console output for the correct port number
+### Arctic Blue & Silver Theme
+- Beautiful gradient backgrounds
+- Glass morphism effects
+- Smooth animations and transitions
 
-3. **"Permission denied"**
-   - Ensure you have write permissions to the temp directory
-   - Run as administrator if needed (Windows)
+## 📊 Performance
 
-4. **"Editor not loading"**
-   - Check your internet connection (Monaco Editor loads from CDN)
-   - Try refreshing the page
-
-### Debug Mode
-To enable debug logging, modify the server configuration:
-
-```javascript
-// Add to server.js
-const DEBUG = true;
-if (DEBUG) {
-  console.log('Debug mode enabled');
-}
-```
-
-## 📈 Performance
-
-### Benchmarks
-- **Compilation Time**: < 1 second for most programs
-- **Execution Time**: < 5 seconds (configurable timeout)
-- **Memory Usage**: < 100MB per execution
-- **Concurrent Users**: Supports multiple simultaneous users
-
-### Optimization Tips
-- Use appropriate compiler flags for your use case
-- Keep output size reasonable (under 64KB)
-- Avoid infinite loops and memory leaks
+- **Lazy Loading** for lesson content
+- **Optimized Images** and assets
+- **Minified CSS/JS** for production
+- **CDN Ready** for global distribution
 
 ## 🤝 Contributing
 
-### Adding New Features
 1. Fork the repository
 2. Create a feature branch
-3. Implement your changes
-4. Add tests if applicable
+3. Make your changes
+4. Test thoroughly
 5. Submit a pull request
-
-### Supported Languages
-Currently supports:
-- **C**: Full C99/C11 standard support
-- **C++**: Full C++11/C++14/C++17/C++20 support
-
-Future plans:
-- Python
-- Java
-- JavaScript
-- Rust
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+MIT License - see LICENSE file for details
 
-## 🙏 Acknowledgments
+## 🆘 Support
 
-- **Monaco Editor**: Microsoft's VS Code editor component
-- **Express.js**: Web framework for Node.js
-- **GCC/G++**: GNU Compiler Collection
+For issues and questions:
+- Create an issue on GitHub
+- Check the documentation
+- Review the code comments
 
-## 📞 Support
+## 🚀 Deployment Checklist
 
-If you encounter any issues or have questions:
-1. Check the troubleshooting section
-2. Review the console output for error messages
-3. Ensure all prerequisites are installed
-4. Try running with debug mode enabled
+Before deploying publicly:
+
+- [ ] Test all features locally
+- [ ] Update CORS settings for production
+- [ ] Set environment variables
+- [ ] Configure domain (if using custom domain)
+- [ ] Set up SSL certificate
+- [ ] Test on multiple devices
+- [ ] Check performance metrics
+- [ ] Set up monitoring and logging
 
 ---
 
